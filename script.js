@@ -2,7 +2,7 @@
 const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
 const chatWindow = document.getElementById("chatWindow");
-const workerApiUrl = window.CLOUDFLARE_WORKER_URL || "https://YOUR-WORKER-URL.workers.dev";
+const workerUrl = "https://small-band-b401.dash45678.workers.dev";
 
 const systemPrompt = `You are a helpful L'Oréal brand assistant.
 
@@ -32,7 +32,7 @@ async function sendToOpenAI(userMessage) {
     { role: "user", content: userMessage },
   ];
 
-  const response = await fetch(workerApiUrl, {
+  const response = await fetch(workerUrl, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
