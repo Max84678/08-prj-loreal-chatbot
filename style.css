@@ -86,29 +86,56 @@ body {
   line-height: 1.7;
   overflow-y: auto;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(247, 242, 236, 0.92));
-  white-space: pre-line;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 /* messages */
+.msg-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.msg-row.user {
+  align-items: flex-end;
+}
+
+.msg-row.ai {
+  align-items: flex-start;
+}
+
+.msg-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.46);
+}
+
 .msg {
-  margin-bottom: 14px;
   line-height: 1.5;
-  max-width: 85%;
-  padding: 12px 14px;
-  border-radius: 16px;
+  max-width: min(82%, 36rem);
+  padding: 14px 16px;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(17, 17, 17, 0.08);
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .msg.user {
   color: var(--loreal-ink);
-  background: rgba(181, 138, 58, 0.08);
-  margin-left: auto;
-  border: 1px solid rgba(181, 138, 58, 0.2);
+  background: linear-gradient(135deg, rgba(181, 138, 58, 0.18), rgba(215, 183, 172, 0.18));
+  border: 1px solid rgba(181, 138, 58, 0.22);
+  border-bottom-right-radius: 6px;
 }
 
 .msg.ai {
   color: rgba(17, 17, 17, 0.82);
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.95);
   border: 1px solid rgba(17, 17, 17, 0.08);
+  border-bottom-left-radius: 6px;
 }
 
 /* input row */
